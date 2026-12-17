@@ -3,7 +3,7 @@
     "description": "A Twig extension for safely generating mailto links",
     "license": "MIT",
     "type": "library",
-    "minimum-stability": "dev",
+    "minimum-stability": "stable",
     "prefer-stable": true,
     "keywords": [
         "twig",
@@ -11,15 +11,14 @@
         "mailto"
     ],
     "require": {
-        "php": ">=8.1",
+        "php": ">=8.5",
         "ext-filter": "*",
-        "twig/twig": "^3.0|^4.0"
+        "twig/twig": "^3.31"
     },
     "require-dev": {
-        "php": ">=8.4",
-        "friendsofphp/php-cs-fixer": "^3.75",
-        "phpstan/phpstan": "^2.1",
-        "phpunit/phpunit": "^11.5"
+        "friendsofphp/php-cs-fixer": "^3.95",
+        "phpstan/phpstan": "^2.4",
+        "phpunit/phpunit": "^13.5"
     },
     "autoload": {
         "psr-4": {
