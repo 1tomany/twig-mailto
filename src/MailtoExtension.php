@@ -39,6 +39,7 @@ final class MailtoExtension extends AbstractExtension
     {
         return [
             new TwigFunction('mailto', [$this, 'generateMailto']),
+            new TwigFunction('mailto_link', [$this, 'generateMailtoLink'], ['is_safe' => ['html']]),
         ];
     }
 
@@ -76,5 +77,19 @@ final class MailtoExtension extends AbstractExtension
         }
 
         return sprintf('mailto:%s?%s', $email, http_build_query($query, '', null, PHP_QUERY_RFC3986));
+    }
+
+    public function generateMailtoLink(
+        string $email,
+        string $subject = '',
+        string $content = '',
+        array $attributes = [],
+        string $label = '',
+    ): string {
+        if ('' === $label = trim($label)) {
+            $label = $email;
+        }
+
+        return sprintf('<a href="%s">%s</a>', $this->generateMailto($email, $subject, $content), $label);
     }
 }
