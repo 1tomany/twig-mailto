@@ -33,6 +33,16 @@
             "OneToMany\\Twig\\Tests\\": "tests/"
         }
     },
+    "scripts": {
+        "fix": "php-cs-fixer fix",
+        "stan": "phpstan",
+        "test": "phpunit",
+        "flat": [
+            "@fix",
+            "@stan",
+            "@test"
+        ]
+    },
     "authors": [
         {
             "name": "Vic Cherubini",
