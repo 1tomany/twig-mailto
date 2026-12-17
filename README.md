@@ -32,7 +32,7 @@ function mailto(
 
 In your Twig template, create a `mailto:` link by calling it like this:
 
-```twig
+```html
 <a href="{{ mailto('contact@example.com', 'I need help!', 'Please help me. Thank you!') }}">
   Email us for help
 </a>

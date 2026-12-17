@@ -20,12 +20,12 @@ use const PHP_QUERY_RFC3986;
 final class MailtoExtension extends AbstractExtension
 {
     /**
-     * @throws RuntimeException when "ext-filter" is not installed
+     * @throws RuntimeException when the "ext-filter" extension is not installed
      */
     public function __construct()
     {
         if (!extension_loaded('filter')) {
-            throw new RuntimeException('This library requires "ext-filter" to be installed.');
+            throw new RuntimeException('The "ext-filter" extension is not installed.');
         }
     }
 
@@ -48,8 +48,8 @@ final class MailtoExtension extends AbstractExtension
      */
     public function generateMailto(
         string $email,
-        ?string $subject = null,
-        ?string $content = null,
+        string $subject = '',
+        string $content = '',
     ): string {
         if ('' === $email = trim($email)) {
             throw new DomainException('The email address cannot be empty.');
@@ -63,11 +63,11 @@ final class MailtoExtension extends AbstractExtension
 
         $query = [];
 
-        if ('' !== $subject = trim((string) $subject)) {
+        if ('' !== $subject = trim($subject)) {
             $query['subject'] = $subject;
         }
 
-        if ('' !== $content = trim((string) $content)) {
+        if ('' !== $content = trim($content)) {
             $query['body'] = $content;
         }
 
