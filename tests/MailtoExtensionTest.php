@@ -2,6 +2,7 @@
 
 namespace OneToMany\Twig\Tests;
 
+use OneToMany\Twig\Exception\DomainException;
 use OneToMany\Twig\MailtoExtension;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
@@ -21,18 +22,26 @@ final class MailtoExtensionTest extends TestCase
         $this->assertEquals('mailto', $functions[0]->getName());
     }
 
+    public function testGeneratingMailtoRequiresNonEmptyEmailAddress(): void
+    {
+        $this->expectException(DomainException::class);
+        $this->expectExceptionMessageIs('The email address cannot be empty.');
+
+        new MailtoExtension()->generateMailto('     ');
+    }
+
     public function testGeneratingMailtoRequiresValidEmailAddress(): void
     {
-        $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('The email address "invalid" is invalid.');
+        $email = 'invalid';
 
-        new MailtoExtension()->generateMailto('invalid');
+        $this->expectException(DomainException::class);
+        $this->expectExceptionMessageIs('The email address "'.$email.'" is not valid.');
+
+        new MailtoExtension()->generateMailto($email);
     }
 
     public function testGeneratingMailtoLowercasesEmailAddress(): void
     {
-        $extension = new MailtoExtension();
-
-        $this->assertStringContainsString('vic@1tomany.com', $extension->generateMailto('VIC@1TOMANY.COM'));
+        $this->assertStringContainsString('vic@1tomany.com', new MailtoExtension()->generateMailto('VIC@1TOMANY.COM'));
     }
 }
