@@ -52,11 +52,7 @@ final class MailtoExtension extends AbstractExtension
         string $subject = '',
         string $content = '',
     ): string {
-        if ('' === $email = trim($email)) {
-            throw new DomainException('The email address cannot be empty.');
-        }
-
-        $email = strtolower($email);
+        $email = $this->formatEmail($email);
 
         if (false === filter_var($email, FILTER_VALIDATE_EMAIL)) {
             throw new DomainException(sprintf('The email address "%s" is not valid.', $email));
@@ -83,13 +79,30 @@ final class MailtoExtension extends AbstractExtension
         string $email,
         string $subject = '',
         string $content = '',
-        array $attributes = [],
-        string $label = '',
+        ?string $class = null,
+        ?string $label = null,
     ): string {
-        if ('' === $label = trim($label)) {
-            $label = $email;
+        $classAttr = null;
+
+        if ('' !== $class = trim((string) $class)) {
+            $classAttr = sprintf('class="%s"', $class);
         }
 
-        return sprintf('<a href="%s">%s</a>', $this->generateMailto($email, $subject, $content), $label);
+        return sprintf('<a href="%s" %s>%s</a>', $this->generateMailto($email, $subject, $content), $classAttr, $label ?? $this->formatEmail($email));
+    }
+
+    /**
+     * @param string $email
+     * @return non-empty-string
+     *
+     * @throws DomainException when the email address is empty
+     */
+    private function formatEmail(string $email): string
+    {
+        if ('' === $email = trim($email)) {
+            throw new DomainException('The email address cannot be empty.');
+        }
+
+        return strtolower($email);
     }
 }
