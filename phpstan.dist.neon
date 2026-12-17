@@ -1,7 +1,8 @@
 parameters:
-    level: 10
-    paths:
-        - ./src/
-        - ./tests/
+    level: max
 
-    treatPhpDocTypesAsCertain: false
+    paths:
+        - src/
+        - tests/
+
+    tmpDir: var/phpstan/

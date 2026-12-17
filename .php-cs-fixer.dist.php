@@ -1,19 +1,30 @@
 <?php
 
-$finder = new PhpCsFixer\Finder()
-    ->exclude([
-        './config/',
-        './var/',
-    ])
-    ->in([
-        './src/',
-        './tests/',
-    ]);
+use PhpCsFixer\Config;
+use PhpCsFixer\Finder;
+use PhpCsFixer\Runner\Parallel\ParallelConfig;
 
-return new PhpCsFixer\Config()
+$finder = new Finder();
+
+$finder = Finder::create()
+    ->in([__DIR__])
+    ->exclude([
+        'assets/',
+        'templates/',
+    ])
+    ->append([__FILE__])
+    ->ignoreVCSIgnored(true)
+;
+
+$config = new Config()
     ->setFinder($finder)
+    ->setParallelConfig(new ParallelConfig(4))
+    ->setCacheFile('var/php-cs-fixer/files.cache')
     ->setRules([
         '@Symfony' => true,
+        'class_definition' => [
+            'inline_constructor_arguments' => false,
+        ],
         'global_namespace_import' => [
             'import_classes' => false,
             'import_constants' => true,
@@ -22,9 +33,6 @@ return new PhpCsFixer\Config()
         'phpdoc_align' => [
             'align' => 'left',
         ],
-        'phpdoc_to_comment' => [
-            'ignored_tags' => [
-                'disregard',
-            ],
-        ],
     ]);
+
+return $config;
